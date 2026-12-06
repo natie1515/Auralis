@@ -1,6 +1,6 @@
-# Levyra Documentation
+# Auralis Documentation
 
-Index of Levyra's technical, product, legal and AI-workflow docs.
+Index of Auralis technical, product, legal and development documentation.
 
 ## Directory layout
 
@@ -35,7 +35,7 @@ docs/
 ## Architecture and runtime guides
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) covers module boundaries, playback resolution, caching, persistence and data flow across Android and Desktop.
-- [`DESIGN.md`](DESIGN.md) covers Levyra's visual language, skins, typography and motion rules.
+- [`DESIGN.md`](DESIGN.md) covers Auralis visual language, skins, typography and motion rules.
 - [`COMMUNITY_CANVAS_CATALOG.md`](COMMUNITY_CANVAS_CATALOG.md) covers the hash-sharded Canvas index, `canvas-data` mirror workflow and `canvaz.scdn.co` host allowlist.
 - [`EXTRACTOR_RELIABILITY.md`](EXTRACTOR_RELIABILITY.md) covers single-shot client recovery, SABR/UMP framing and allocation benchmarks.
 - [`crash-reporting.md`](crash-reporting.md) covers private crash capture in `:diagnostics`, redaction and user-initiated exports.
@@ -62,7 +62,7 @@ docs/
 - [`ai/CODEX_SECURITY.md`](ai/CODEX_SECURITY.md) covers threat modeling, security review and remediation across Codex, Claude Code, ChatGPT Projects and Antigravity.
 - [`ai/ANTIGRAVITY.md`](ai/ANTIGRAVITY.md) covers workspace rules, skill routing and verification in Antigravity.
 - [`ai/OPENCLAW.md`](ai/OPENCLAW.md) covers OpenClaw workspace isolation and subagent delegation.
-- [`ai/CHATGPT_PROJECT_INSTRUCTIONS.md`](ai/CHATGPT_PROJECT_INSTRUCTIONS.md) holds the prompt text pasted into the Levyra ChatGPT Project.
+- [`ai/CHATGPT_PROJECT_INSTRUCTIONS.md`](ai/CHATGPT_PROJECT_INSTRUCTIONS.md) holds the prompt text pasted into the Auralis project.
 
 ## Keeping docs in sync
 
