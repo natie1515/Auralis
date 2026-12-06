@@ -10,7 +10,7 @@ Reprodutor de música para Android, Windows e Linux. Sua biblioteca reúne strea
 
 **Mantido por Miwa.**
 
-[GitHub de Miwa](https://github.com/natie1515) · [Código-fonte](https://github.com/natie1515/Levyra-deepsound) · [Compilações Android](https://github.com/natie1515/Levyra-deepsound/actions)
+[GitHub de Miwa](https://github.com/natie1515) · [Código-fonte](https://github.com/natie1515/Auralis) · [Compilações Android](https://github.com/natie1515/Auralis/actions)
 
 </div>
 
@@ -32,7 +32,7 @@ Reprodutor de música para Android, Windows e Linux. Sua biblioteca reúne strea
 
 Ainda não há um lançamento público próprio do Auralis. As versões de teste são geradas pelo GitHub Actions.
 
-1. Abra [Compilações Android](https://github.com/natie1515/Levyra-deepsound/actions).
+1. Abra [Compilações Android](https://github.com/natie1515/Auralis/actions).
 2. Selecione uma execução concluída com sucesso.
 3. Na seção **Artifacts**, baixe o arquivo APK de depuração.
 
