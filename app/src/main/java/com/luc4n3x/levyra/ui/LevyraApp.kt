@@ -20702,10 +20702,6 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
             languageCode = strings.code,
             modifier = Modifier.fillMaxWidth()
         )
-        com.luc4n3x.levyra.ui.support.SupportDonationSettingsCard(
-            languageCode = strings.code,
-            modifier = Modifier.fillMaxWidth()
-        )
         Row(
             modifier = Modifier
                 .heightIn(min = 48.dp)
