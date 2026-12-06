@@ -147,7 +147,7 @@ private fun Brand(modifier: Modifier = Modifier) {
         Spacer(Modifier.width(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy((-1).dp)) {
             Text(
-                text = "LEVYRA",
+                text = "AURALIS",
                 style = MaterialTheme.typography.labelLarge.copy(lineHeight = 15.sp),
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 2.6.sp,
