@@ -790,7 +790,7 @@ private fun SetupIntroStage(strings: LevyraStrings) {
                         .graphicsLayer { rotationZ = 24f }
                         .background(colors.secondaryContainer, MaterialShapes.Cookie4Sided.toShape()))
                     AsyncImage(
-                        model = com.luc4n3x.levyra.R.drawable.onboarding_levyra_brand, contentDescription = "Levyra Deepsound",
+                        model = com.luc4n3x.levyra.R.drawable.auralis_icon, contentDescription = "Auralis",
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)
                     )
