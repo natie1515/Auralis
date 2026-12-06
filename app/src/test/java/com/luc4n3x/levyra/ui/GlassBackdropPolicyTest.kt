@@ -14,6 +14,12 @@ class GlassBackdropPolicyTest {
     }
 
     @Test
+    fun `compact glass uses a quarter resolution for large blur radii`() {
+        assertEquals(0.25f, GlassBackdropQuality.Compact.resolutionScale)
+        assertEquals(25, glassBackdropLayerDimension(100f, GlassBackdropQuality.Compact.resolutionScale))
+    }
+
+    @Test
     fun `scaled layer rounds outward and never becomes empty`() {
         assertEquals(76, glassBackdropLayerDimension(101f, 0.75f))
         assertEquals(1, glassBackdropLayerDimension(0f, 0.5f))
