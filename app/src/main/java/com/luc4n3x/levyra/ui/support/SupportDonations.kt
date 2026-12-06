@@ -69,9 +69,7 @@ private data class DonationChannel(
 )
 
 private val donationChannels = listOf(
-    DonationChannel("GitHub Sponsors", "https://github.com/sponsors/LUC4N3X", Icons.Rounded.Favorite, donationHeart, recurring = true),
-    DonationChannel("Ko-fi", "https://ko-fi.com/luc4n3x", Icons.Rounded.LocalCafe, Color(0xFF29ABE0), recurring = false),
-    DonationChannel("Buy Me a Coffee", "https://buymeacoffee.com/luc4n3x", Icons.Rounded.Coffee, Color(0xFFFFDD00), recurring = false)
+    DonationChannel("GitHub · Auralis", "https://github.com/natie1515/Auralis", Icons.Rounded.Favorite, donationHeart, recurring = false)
 )
 
 @Composable
