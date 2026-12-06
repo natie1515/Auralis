@@ -308,7 +308,7 @@ All three packages and SHA-256 sidecars are uploaded by `desktop-linux.yml`.
 This workflow builds artifacts and does not publish a release.
 
 Linux data lives in `$XDG_DATA_HOME/Levyra`, defaulting to
-`~/.local/share/Auralis`. Copying an existing library preserves its schema;
+`~/.local/share/Levyra`. Copying an existing library preserves its schema;
 local-file and offline paths must refer to files on the Linux machine.
 MPRIS exposes the same playback session to desktop media controls, including
 metadata, volume, speed, shuffle, repeat, seek, pause, skip, raise and quit.
