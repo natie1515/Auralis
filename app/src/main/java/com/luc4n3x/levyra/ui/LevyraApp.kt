@@ -20663,7 +20663,7 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(18.dp))
         Text(
-            "LEVYRA $footerVersion",
+            "AURALIS $footerVersion",
             color = LevyraMuted.copy(alpha = 0.86f),
             fontSize = 11.sp,
             fontWeight = FontWeight.Black,
@@ -20680,9 +20680,9 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium
             )
-            AsyncImage(
-                model = "https://github.com/LUC4N3X.png",
-                contentDescription = "LUC4N3X",
+            Image(
+                painter = painterResource(id = R.drawable.auralis_launcher_icon),
+                contentDescription = "Miwa",
                 modifier = Modifier
                     .size(24.dp)
                     .clip(CircleShape)
@@ -20690,7 +20690,7 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                "LUC4N3X",
+                "Miwa",
                 color = LevyraText,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Black,
@@ -20714,7 +20714,7 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
                         context.startActivity(
                             Intent(
                                 Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/legal/LEGAL.md")
+                                Uri.parse("https://github.com/natie1515/Auralis/blob/main/docs/legal/LEGAL.md")
                             )
                         )
                     }
