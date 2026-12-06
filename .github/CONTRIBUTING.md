@@ -1,6 +1,6 @@
 # Contributing to Auralis
 
-Miwa maintains Auralis's Android and Windows apps and review contributions here. You can help with a bug fix, a translation, documentation or UI work. You don't need to work on both apps.
+Miwa maintains Auralis's Android and Windows apps and reviews contributions here. You can help with a bug fix, a translation, documentation or UI work. You don't need to work on both apps.
 
 ## Before writing code
 
