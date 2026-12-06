@@ -1,6 +1,6 @@
-# Contributing to Levyra
+# Contributing to Auralis
 
-I maintain Levyra's Android and Windows apps and review contributions here. You can help with a bug fix, a translation, documentation or UI work. You don't need to work on both apps.
+Miwa maintains Auralis's Android and Windows apps and review contributions here. You can help with a bug fix, a translation, documentation or UI work. You don't need to work on both apps.
 
 ## Before writing code
 
@@ -16,7 +16,7 @@ To build Android, run `./gradlew assembleDebug` in a Unix shell or `.\gradlew.ba
 
 Follow the patterns in the module you're changing. Preserve behavior and user data outside your fix. Take particular care with playback, queues, Room migrations, downloads, playlists, credentials, provider fallbacks and lifecycle state. Never reset a database or preferences to make an implementation easier.
 
-For UI changes, follow Levyra's existing spacing, typography, shapes, motion and accessibility labels. Check recomposition and work on the UI thread. Include screenshots or a short recording.
+For UI changes, follow Auralis's existing spacing, typography, shapes, motion and accessibility labels. Check recomposition and work on the UI thread. Include screenshots or a short recording.
 
 The repository rules are in [AGENTS.md](../AGENTS.md).
 
@@ -54,6 +54,6 @@ You can use AI coding tools, but you're responsible for every line you submit. R
 
 Don't commit tokens, passwords, keystores, signing keys, populated `.env` or `local.properties` files, or user data. Report vulnerabilities privately through [SECURITY.md](SECURITY.md).
 
-Levyra uses the [GNU GPL v3.0](../LICENSE). Check that any code you reuse is GPL-3.0 compatible, and keep the required copyright notices and attribution.
+Auralis uses the [GNU GPL v3.0](../LICENSE). Check that any code you reuse is GPL-3.0 compatible, and keep the required copyright notices and attribution.
 
 Keep discussions respectful. The [Code of Conduct](CODE_OF_CONDUCT.md) applies throughout the project.
