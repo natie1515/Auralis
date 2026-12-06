@@ -114,7 +114,7 @@ private val legacyBlurSupported: Boolean
 internal enum class GlassBackdropQuality(val resolutionScale: Float) {
     Native(1f),
     Efficient(0.5f),
-    Compact(1f / 3f)
+    Compact(0.25f)
 }
 
 internal fun resolveGlassBackdropQuality(blurRadiusDp: Float): GlassBackdropQuality = when {
@@ -293,20 +293,23 @@ internal object LegacyGlassBlur {
 }
 
 private val LegacyGlassBlurRadius = 26.dp
-private const val LegacyGlassMaxSide = 360f
-private const val LegacyGlassMaxScale = 0.34f
+private const val LegacyGlassMaxSide = 288f
+private const val LegacyGlassMaxScale = 0.28f
 private const val LegacyGlassMaxRadius = 24
-private const val LegacyGlassPasses = 3
+private const val LegacyGlassPasses = 2
 private const val LegacyGlassSettleMs = 110L
 private const val LegacyGlassStartupDelayMs = 2_500L
-private const val LegacyGlassIntervalMs = 240L
+private const val LegacyGlassIntervalMs = 320L
 
 @Composable
 fun rememberGlassBlurAllowed(): Boolean {
     if (!LocalLevyraVisualCapabilities.current.heavyBlur) return false
     val context = LocalContext.current.applicationContext
-    val lowRam = remember(context) {
-        context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
+    val activityManager = remember(context) {
+        context.getSystemService(ActivityManager::class.java)
+    }
+    val lowRam = remember(activityManager) {
+        activityManager?.isLowRamDevice == true || (activityManager?.memoryClass ?: 256) < 192
     }
     val powerSave = rememberPowerSaveMode()
     return !lowRam && !powerSave
