@@ -5,7 +5,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class LevyraStarThanksStringsTest {
+class AuralisStarThanksStringsTest {
     private val dailyTop100Codes = listOf(
         "en", "it", "es", "fr", "de", "pt", "pt-BR", "nl", "pl", "ro", "el", "sv", "da", "cs", "sk",
         "hr", "sr", "sq", "bg", "hu", "fi", "et", "nb", "ca", "uk", "ru", "kk", "tr", "ar", "fa",
@@ -22,26 +22,26 @@ class LevyraStarThanksStringsTest {
     fun englishAndItalianExactValues() {
         assertEquals(
             StarThanksCopy(
-                title = "Levyra is free",
+                title = "Auralis is free",
                 body = "Every update takes a lot of time and work. I'm not asking for money: " +
                     "if you'd like to say thanks, leave a star on GitHub. " +
                     "If you already have, thank you so much. Happy listening.",
                 star = "Leave a star",
                 done = "I already did, thanks",
-                logoDescription = "Levyra logo",
+                logoDescription = "Auralis logo",
                 later = "Maybe later"
             ),
             starThanksCopy("en")
         )
         assertEquals(
             StarThanksCopy(
-                title = "Levyra è gratis",
+                title = "Auralis è gratis",
                 body = "Ogni aggiornamento richiede tanto tempo e lavoro. Non ti chiedo soldi: " +
                     "se vuoi dirmi grazie, lasciami una stella su GitHub. " +
                     "Se l'hai già fatto, grazie di cuore. Buon ascolto.",
                 star = "Lascia una stella",
                 done = "L'ho già fatto, grazie",
-                logoDescription = "Logo di Levyra",
+                logoDescription = "Logo di Auralis",
                 later = "Più tardi"
             ),
             starThanksCopy("it")
