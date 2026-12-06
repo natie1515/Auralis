@@ -40,7 +40,7 @@ includeBuild("third_party/LevyraAutoMix") {
     }
 }
 
-rootProject.name = "Levyra"
+rootProject.name = "Auralis"
 include(":app")
 include(":baselineprofile")
 include(":levyra-recognition")
