@@ -177,7 +177,7 @@ internal class DesktopUpdateController(
             .url(DESKTOP_RELEASES_URL)
             .header("Accept", "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
-            .header("User-Agent", "Levyra-Desktop/$currentVersion")
+            .header("User-Agent", "Auralis-Desktop/$currentVersion")
             .build()
         return metadataClient.newCall(request).awaitResponse().use { response ->
             if (!response.isSuccessful) {
@@ -236,7 +236,7 @@ internal class DesktopUpdateController(
         return DesktopRelease(
             version = version,
             name = root["name"]?.jsonPrimitive?.contentOrNull.orEmpty().ifBlank {
-                "Levyra Desktop $version"
+                "Auralis Desktop $version"
             },
             notes = root["body"]?.jsonPrimitive?.contentOrNull.orEmpty().trim(),
             installer = installer,
@@ -258,7 +258,7 @@ internal class DesktopUpdateController(
         val request = Request.Builder()
             .url(release.installer.url)
             .header("Accept", "application/octet-stream")
-            .header("User-Agent", "Levyra-Desktop/$currentVersion")
+            .header("User-Agent", "Auralis-Desktop/$currentVersion")
             .build()
         downloadClient.newCall(request).awaitResponse().use { response ->
             if (!response.isSuccessful) {
@@ -315,7 +315,7 @@ internal class DesktopUpdateController(
             val request = Request.Builder()
                 .url(release.checksum.url)
                 .header("Accept", "text/plain")
-                .header("User-Agent", "Levyra-Desktop/$currentVersion")
+                .header("User-Agent", "Auralis-Desktop/$currentVersion")
                 .build()
             val expected = metadataClient.newCall(request).awaitResponse().use { response ->
                 if (!response.isSuccessful) {
@@ -383,7 +383,7 @@ internal class DesktopUpdateController(
             throw IllegalStateException("Aggiornamento automatico disponibile solo su Windows")
         }
         val updateDirectory = installer.parent
-        val script = updateDirectory.resolve("install-levyra-update.ps1")
+        val script = updateDirectory.resolve("install-auralis-update.ps1")
         val installerLog = updateDirectory.resolve("installer-${release.version}.log")
         val updaterLog = updateDirectory.resolve("updater-${release.version}.log")
         Files.writeString(script, updaterScript(), StandardCharsets.UTF_8)
@@ -463,8 +463,8 @@ exit ${'$'}process.ExitCode
 
     private companion object {
         const val DESKTOP_RELEASES_URL =
-            "https://api.github.com/repos/LUC4N3X/Levyra-deepsound/releases?per_page=50"
-        const val RELEASE_ASSET_PATH_PREFIX = "/LUC4N3X/Levyra-deepsound/releases/download/"
+            "https://api.github.com/repos/natie1515/Auralis/releases?per_page=50"
+        const val RELEASE_ASSET_PATH_PREFIX = "/natie1515/Auralis/releases/download/"
         const val UPDATE_DIRECTORY = "updates"
         const val BUFFER_SIZE = 64 * 1024
         const val PROGRESS_INTERVAL_BYTES = 256 * 1024L
