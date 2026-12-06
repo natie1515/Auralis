@@ -241,7 +241,7 @@ private fun LevyraSupportPromptDialog(
                             )
                     )
                     Image(
-                        painter = painterResource(R.drawable.auralis_icon),
+                        painter = painterResource(R.drawable.auralis_launcher_icon),
                         contentDescription = copy.logoDescription,
                         modifier = Modifier
                             .size(132.dp)
