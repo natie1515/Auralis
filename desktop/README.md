@@ -2,7 +2,7 @@
 
 Auralis's shared desktop client for Windows and Linux, written in Kotlin with Compose Multiplatform.
 
-It shares the Android project's YouTube extractor (`third_party/AuralisExtractor`), reuses the same localization catalog, and plays audio through libvlc.
+It shares the Android project's YouTube extractor (`third_party/LevyraExtractor`), reuses the same localization catalog, and plays audio through libvlc.
 
 ## Features
 
@@ -26,7 +26,7 @@ It shares the Android project's YouTube extractor (`third_party/AuralisExtractor
 - Full desktop player with a close action and direct offline-download control
 - Separate resizable mini player that can stay always on top
 - Single-instance protection: opening Auralis again brings the existing window to the foreground
-- `auralis://` protocol support and direct opening of YouTube and YouTube Music links
+- `levyra://` protocol support and direct opening of YouTube and YouTube Music links
 - Automatic Windows update checks with SHA-256 verification
 - Local crash reports that can be copied directly from the error dialog
 - Artwork-derived accent color, light and dark themes, and a coordinated Windows title bar
@@ -88,21 +88,21 @@ Auralis keeps only one active instance. A second launch does not initialize the 
 
 ## Deep Links
 
-On Windows, Auralis registers the user-level `auralis://` protocol without requiring administrator privileges.
+On Windows, Auralis registers the user-level `levyra://` protocol without requiring administrator privileges.
 
 Examples:
 
 ```text
-auralis://open?url=https%3A%2F%2Fmusic.youtube.com%2Fplaylist%3Flist%3D...
-auralis://search?q=artist
-auralis://watch?v=VIDEO_ID
+levyra://open?url=https%3A%2F%2Fmusic.youtube.com%2Fplaylist%3Flist%3D...
+levyra://search?q=artist
+levyra://watch?v=VIDEO_ID
 ```
 
 Direct YouTube, YouTube Music, and `youtu.be` URLs are also accepted. When Auralis is already running, the link is forwarded to the existing instance.
 
 ## Windows Updates
 
-Android, Windows, and Linux read `auralisVersionName` in the root `gradle.properties`. Each GitHub release tagged `v<version>` hosts the APK and Desktop packages.
+Android, Windows, and Linux read `levyraVersionName` in the root `gradle.properties`. Each GitHub release tagged `v<version>` hosts the APK and Desktop packages.
 
 Auralis checks shared release tags and recognizes legacy Desktop release tags. When a newer version is available, Auralis:
 
@@ -216,7 +216,7 @@ cd desktop
 ./gradlew packageReleaseExe
 ```
 
-Artifacts are generated in `app/build/compose/binaries/main-release/`. The workflow reads `auralisVersionName` from the root `gradle.properties`.
+Artifacts are generated in `app/build/compose/binaries/main-release/`. The workflow reads `levyraVersionName` from the root `gradle.properties`.
 
 After the APK release succeeds and its published checksums are verified, the Windows and Linux workflows package the same commit and attach their downloads to the APK release. Windows includes the MSI, EXE, portable ZIP, and SHA-256 checksums. Linux includes the DEB, RPM, portable archive, and SHA-256 checksums. Pull requests generate temporary workflow artifacts.
 
@@ -226,14 +226,14 @@ When playback starts, Auralis looks for libvlc in this order:
 
 1. the directory selected in Settings (`vlcDirectory`);
 2. the `vlc` directory bundled with the application;
-3. the `AURALIS_VLC_PATH` and `VLC_HOME` environment variables;
+3. the `LEVYRA_VLC_PATH` and `VLC_HOME` environment variables;
 4. standard installations under `Program Files\VideoLAN\VLC`.
 
 To distribute Auralis without requiring users to install VLC, copy `libvlc.dll`, `libvlccore.dll`, and the `plugins` directory from a 64-bit VLC installation into `desktop/app/resources/windows-x64/vlc/` before packaging.
 
 For online YouTube playback, the extractor still resolves the signed audio URL, but VLC reads it through a tokenized loopback session bound to `127.0.0.1`. The player bridge fetches the upstream stream in bounded byte ranges and forwards seek/range responses without buffering the whole track. Local files, offline downloads, and non-YouTube URLs bypass the bridge.
 
-The YouTube resolver first uses the active Android VisionOS client identity and an anonymous visitor session, then falls back to AuralisExtractor. Bridge failures reach the playback controller even when VLC remains in a playing state with a stalled clock. Recovery preserves the current position and cannot replace a newer track or override a user pause.
+The YouTube resolver first uses the active Android VisionOS client identity and an anonymous visitor session, then falls back to LevyraExtractor. Bridge failures reach the playback controller even when VLC remains in a playing state with a stalled clock. Recovery preserves the current position and cannot replace a newer track or override a user pause.
 
 High-quality matching, provider priority, validation, and provider implementations compile from the Android source tree. The Desktop build adapts the JVM transport, logging, mapping-storage boundary, and file URI handling, and adds targeted stream-cache eviction for URL refreshes without quarantining the accepted match. It does not modify APK sources. Source mappings currently persist only for the running Desktop session.
 
@@ -307,13 +307,13 @@ Portable archives include Java; extract and run `Auralis/bin/Auralis`.
 All three packages and SHA-256 sidecars are uploaded by `desktop-linux.yml`.
 This workflow builds artifacts and does not publish a release.
 
-Linux data lives in `$XDG_DATA_HOME/Auralis`, defaulting to
+Linux data lives in `$XDG_DATA_HOME/Levyra`, defaulting to
 `~/.local/share/Auralis`. Copying an existing library preserves its schema;
 local-file and offline paths must refer to files on the Linux machine.
 MPRIS exposes the same playback session to desktop media controls, including
 metadata, volume, speed, shuffle, repeat, seek, pause, skip, raise and quit.
 It is unavailable when the graphical session has no D-Bus session bus.
-The `auralis://` handler is registered per user on first packaged launch.
+The `levyra://` handler is registered per user on first packaged launch.
 The app exits normally on close when the desktop has no supported system tray.
 GNOME may require a tray extension for background tray controls.
 
