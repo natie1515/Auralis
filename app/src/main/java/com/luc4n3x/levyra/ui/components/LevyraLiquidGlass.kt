@@ -47,25 +47,25 @@ data class LevyraGlassTokens(
 
 object LevyraGlassDefaults {
     val Subtle = LevyraGlassTokens(
-        blurRadius = 18.dp,
-        tintAlpha = 0.16f,
-        fallbackTintAlpha = 0.24f,
-        borderAlpha = 0.26f,
-        highlightAlpha = 0.10f
-    )
-    val Standard = LevyraGlassTokens(
-        blurRadius = 24.dp,
-        tintAlpha = 0.20f,
-        fallbackTintAlpha = 0.30f,
+        blurRadius = 16.dp,
+        tintAlpha = 0.13f,
+        fallbackTintAlpha = 0.20f,
         borderAlpha = 0.34f,
         highlightAlpha = 0.14f
     )
-    val Strong = LevyraGlassTokens(
-        blurRadius = 30.dp,
-        tintAlpha = 0.26f,
-        fallbackTintAlpha = 0.38f,
+    val Standard = LevyraGlassTokens(
+        blurRadius = 22.dp,
+        tintAlpha = 0.16f,
+        fallbackTintAlpha = 0.25f,
         borderAlpha = 0.42f,
-        highlightAlpha = 0.18f
+        highlightAlpha = 0.19f
+    )
+    val Strong = LevyraGlassTokens(
+        blurRadius = 26.dp,
+        tintAlpha = 0.20f,
+        fallbackTintAlpha = 0.31f,
+        borderAlpha = 0.50f,
+        highlightAlpha = 0.24f
     )
 
     fun tokens(intensity: LevyraGlassIntensity): LevyraGlassTokens = when (intensity) {
